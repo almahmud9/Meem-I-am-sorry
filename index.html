@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsive Romantic Sorry Animation</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: linear-gradient(120deg, #ffafbd, #ffc3a0);
+        margin: 0;
+        font-family: 'Arial', sans-serif;
+        overflow: hidden;
+    }
+
+    .container {
+        text-align: center;
+        max-width: 600px;
+        width: 90%;
+        padding: 20px;
+    }
+
+    .emoji {
+        cursor: pointer;
+        animation: bounce 1s infinite alternate;
+        transition: transform 0.3s ease;
+        display: inline-block;
+    }
+
+    .emoji:hover {
+        transform: scale(1.2);
+    }
+
+    .caption {
+        margin-top: 25px;
+        color: #fff;
+        line-height: 1.8;
+        white-space: pre-line;
+        min-height: 220px; /* ensures space for typing */
+        max-height: 50vh; /* responsive height */
+        overflow-y: auto; /* scroll if content exceeds */
+        text-align: center;
+        padding-right: 10px; /* scroll padding */
+    }
+
+    .particle {
+        position: absolute;
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        opacity: 0.8;
+        animation: float 2s linear forwards;
+    }
+
+    @keyframes bounce {
+        0% { transform: translateY(0); }
+        100% { transform: translateY(-25px); }
+    }
+
+    @keyframes float {
+        0% { transform: translate(0, 0) scale(1); opacity: 1; }
+        100% { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="emoji" id="emoji">
+        <span class="fs-1 fs-sm-2 fs-md-1 fs-lg-1 fs-xl-1 fs-xxl-1">😊</span>
+    </div>
+    <div class="caption" id="caption"></div>
+</div>
+
+<script>
+const container = document.querySelector('.container');
+const emoji = document.getElementById('emoji');
+const caption = document.getElementById('caption');
+
+const text = `❤️‍🔥🤍🥺✨🫂
+“ মীম তুমি রাগ করলে আমি কথা বলতে পারি, কিন্তু হৃদয়টা অদ্ভুতভাবে থেমে যায়… যেন পুরো দুনিয়া ফাঁকা।
+আমি তোমাকে বোঝাতে পারি না কতটা দরকার তুমি আমার, শুধু এটুকুই বলতে পারি—
+তোমার শান্তিটা ফিরিয়ে আনতে আমি হাজার বার ক্ষমা চাইতেও প্রস্তুত।
+এসো, একটু কাছে দাঁড়াও… আমি তোমার রাগ, অভিমান, কষ্ট—সবকিছু নিজের ভেতরে টেনে নেবো,
+কারণ তোমার হাসিটাই আমার বেঁচে থাকার সবচেয়ে বড় কারণ।”
+
+❤️🥺✨🤍🤝🌙
+“রাগ করো ঠিক আছে, কিন্তু প্লিজ আমার থেকে দূরে থেকো না…
+তুমি চুপ হয়ে গেলে মনে হয় আমার ভেতরের আলোটা কেউ নিভিয়ে দিয়েছে;
+তোমার একটা হাসির জন্য আমি পুরো দিন অপেক্ষা করতে পারি,
+কারণ তোমাকে ছাড়া আমার শান্তিটা, আমার সুখটুকু—কিছুই ঠিকমতো কাজ করে না…
+এসো, একটু হাতটা বাড়াও, আমি তোমার রাগটা ধরে ফেলবো আর তোমাকে আগের মতো কাছে টেনে নিবো,
+কারণ তোমার মন নরম হলে আমার পুরো পৃথিবীটাই আবার রঙ ফিরে পায়।”`;
+
+function createParticle() {
+    const particle = document.createElement('div');
+    particle.classList.add('particle');
+    particle.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+    const x = (Math.random() - 0.5) * 400 + 'px';
+    const y = (Math.random() - 0.5) * 400 + 'px';
+    particle.style.setProperty('--x', x);
+    particle.style.setProperty('--y', y);
+    container.appendChild(particle);
+    particle.addEventListener('animationend', () => particle.remove());
+}
+
+emoji.addEventListener('click', () => {
+    for(let i = 0; i < 40; i++) createParticle();
+
+    caption.textContent = '';
+    let i = 0;
+    const interval = setInterval(() => {
+        caption.textContent += text[i];
+        i++;
+        if(i >= text.length) clearInterval(interval);
+    }, 30);
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
